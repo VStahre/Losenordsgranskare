@@ -1,33 +1,40 @@
 #!/bin/bash
-# granskare.sh - Granskar hur starkt ett losenord ar
-# Anvandning: ./granskare.sh "DittLosenord123!"
+# granskare.sh - Granskar hur starkt ett lösenord är
+# Användning: ./granskare.sh "DittLösenord123!"
 
 LOSENORD="$1"
 
-# Avbryt om inget losenord gavs
 if [ -z "$LOSENORD" ]; then
-    echo "Anvandning: ./granskare.sh \"DittLosenord\""
+    echo "Användning: ./granskare.sh \"DittLösenord\""
     exit 1
 fi
 
 LANGD=${#LOSENORD}
 POANG=0
 
-# Kolla teckentyper
 if [[ "$LOSENORD" =~ [a-z] ]]; then POANG=$((POANG + 1)); fi
 if [[ "$LOSENORD" =~ [A-Z] ]]; then POANG=$((POANG + 1)); fi
 if [[ "$LOSENORD" =~ [0-9] ]]; then POANG=$((POANG + 1)); fi
 if [[ "$LOSENORD" =~ [^a-zA-Z0-9] ]]; then POANG=$((POANG + 1)); fi
 
-echo "=== Losenordsgranskare ==="
-echo "Langd: $LANGD tecken"
+LACKT=0
+ROCKYOU="/usr/share/wordlists/rockyou.txt"
+if [ -f "$ROCKYOU" ]; then
+    if grep -qxF "$LOSENORD" "$ROCKYOU"; then LACKT=1; fi
+elif [ -f "$ROCKYOU.gz" ]; then
+    if zgrep -qxF "$LOSENORD" "$ROCKYOU.gz"; then LACKT=1; fi
+fi
+
+echo "=== Lösenordsgranskare ==="
+echo "Längd: $LANGD tecken"
 echo "Teckentyper: $POANG av 4"
 
-# Omdome
-if [ "$LANGD" -ge 12 ] && [ "$POANG" -eq 4 ]; then
-    echo "Omdome: STARKT"
+if [ "$LACKT" -eq 1 ]; then
+    echo "Omdöme: SVAGT - lösenordet finns i rockyou.txt (läckt)!"
+elif [ "$LANGD" -ge 12 ] && [ "$POANG" -eq 4 ]; then
+    echo "Omdöme: STARKT"
 elif [ "$LANGD" -ge 8 ] && [ "$POANG" -ge 3 ]; then
-    echo "Omdome: OKEJ"
+    echo "Omdöme: OKEJ"
 else
-    echo "Omdome: SVAGT"
+    echo "Omdöme: SVAGT"
 fi
