@@ -1,0 +1,8 @@
+# Hemligheter
+.env
+*.key
+
+# Tillfalliga filer och utdata
+*.tmp
+*.log
+output/
