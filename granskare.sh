@@ -9,6 +9,12 @@ if [ -z "$LOSENORD" ]; then
     exit 1
 fi
 
+if [ -n "$2" ]; then
+    echo "Fel: Flera ord upptäckta. Sätt lösenordet inom citattecken:"
+    echo "  ./granskare.sh \"ditt lösenord\""
+    exit 1
+fi
+
 LANGD=${#LOSENORD}
 POANG=0
 
