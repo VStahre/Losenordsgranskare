@@ -2,6 +2,19 @@
 # granskare.sh - Granskar hur starkt ett lösenord är
 # Användning: ./granskare.sh "DittLösenord123!"
 
+if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
+    echo "Lösenordsgranskare - kollar hur starkt ett lösenord är"
+    echo ""
+    echo "Användning:"
+    echo "  ./granskare.sh \"ditt lösenord\""
+    echo ""
+    echo "Kontrollerar: längd, teckentyper och om lösenordet finns i rockyou.txt"
+    echo ""
+    echo "Flaggor:"
+    echo "  -h, --help    Visa denna hjälp"
+    exit 0
+fi
+
 LOSENORD="$1"
 
 if [ -z "$LOSENORD" ]; then
