@@ -37,16 +37,23 @@ if [[ "$LOSENORD" =~ [0-9] ]]; then POANG=$((POANG + 1)); fi
 if [[ "$LOSENORD" =~ [^a-zA-Z0-9] ]]; then POANG=$((POANG + 1)); fi
 
 LACKT=0
+ROCKYOU_FINNS=1
 ROCKYOU="/usr/share/wordlists/rockyou.txt"
 if [ -f "$ROCKYOU" ]; then
     if grep -qxF "$LOSENORD" "$ROCKYOU"; then LACKT=1; fi
 elif [ -f "$ROCKYOU.gz" ]; then
     if zgrep -qxF "$LOSENORD" "$ROCKYOU.gz"; then LACKT=1; fi
+else
+    ROCKYOU_FINNS=0
 fi
 
 echo "=== Lösenordsgranskare ==="
 echo "Längd: $LANGD tecken"
 echo "Teckentyper: $POANG av 4"
+
+if [ "$ROCKYOU_FINNS" -eq 0 ]; then
+    echo "OBS: rockyou.txt hittades inte - läckkontrollen hoppades över."
+fi
 
 if [ "$LACKT" -eq 1 ]; then
     echo "Omdöme: SVAGT - lösenordet finns i rockyou.txt (läckt)!"
