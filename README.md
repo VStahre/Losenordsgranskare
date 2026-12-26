@@ -14,7 +14,7 @@ specialtecken) och ger ett omdöme i terminalen.
     chmod +x granskare.sh
 
 ## Användning
-    ./granskare.sh "DittLosenord123!"
+    ./granskare.sh 'DittLosenord123!'
 
 Skriptet skriver ut ett omdöme baserat på längd och teckentyper.
 

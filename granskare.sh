@@ -1,12 +1,12 @@
 #!/bin/bash
 # granskare.sh - Granskar hur starkt ett lösenord är
-# Användning: ./granskare.sh "DittLösenord123!"
+# Användning: ./granskare.sh 'DittLösenord123!'
 
 if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
     echo "Lösenordsgranskare - kollar hur starkt ett lösenord är"
     echo ""
     echo "Användning:"
-    echo "  ./granskare.sh \"ditt lösenord\""
+    echo "  ./granskare.sh 'ditt lösenord'"
     echo ""
     echo "Kontrollerar: längd, teckentyper och om lösenordet finns i rockyou.txt"
     echo ""
@@ -23,13 +23,13 @@ fi
 LOSENORD="$1"
 
 if [ -z "$LOSENORD" ]; then
-    echo "Användning: ./granskare.sh \"DittLösenord\""
+    echo "Användning: ./granskare.sh 'DittLösenord'"
     exit 1
 fi
 
 if [ -n "$2" ]; then
     echo "Fel: Flera ord upptäckta. Sätt lösenordet inom citattecken:"
-    echo "  ./granskare.sh \"ditt lösenord\""
+    echo "  ./granskare.sh 'ditt lösenord'"
     exit 1
 fi
 
