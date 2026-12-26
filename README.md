@@ -68,7 +68,8 @@ Exempel:
 
 ## Skärmbild
 
-*(Här lägger du en skärmbild på en körning.)*
+<img width="397" height="114" alt="image" src="https://github.com/user-attachments/assets/7ecf9a61-834b-453d-86af-f9bda2ca6f3a" />
+
 
 ## Integritet (GDPR)
 
