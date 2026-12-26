@@ -15,6 +15,11 @@ if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
     exit 0
 fi
 
+if [ "$1" = "--version" ] || [ "$1" = "-v" ]; then
+    echo "granskare.sh 1.0.0"
+    exit 0
+fi
+
 LOSENORD="$1"
 
 if [ -z "$LOSENORD" ]; then
