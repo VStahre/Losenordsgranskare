@@ -12,6 +12,7 @@ if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
     echo ""
     echo "Flaggor:"
     echo "  -h, --help    Visa denna hjälp"
+    echo "  -v, --version Visa version"
     exit 0
 fi
 
