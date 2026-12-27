@@ -21,6 +21,12 @@ if [ "$1" = "--version" ] || [ "$1" = "-v" ]; then
     exit 0
 fi
 
+if [[ "$1" == --* ]]; then
+    echo "Fel: Okänd flagga: $1"
+    echo "Se vilka flaggor som finns: ./granskare.sh --help"
+    exit 1
+fi
+
 LOSENORD="$1"
 
 if [ -z "$LOSENORD" ]; then
@@ -46,9 +52,9 @@ LACKT=0
 ROCKYOU_FINNS=1
 ROCKYOU="/usr/share/wordlists/rockyou.txt"
 if [ -f "$ROCKYOU" ]; then
-    if grep -qxF "$LOSENORD" "$ROCKYOU"; then LACKT=1; fi
+    if grep -qxF -- "$LOSENORD" "$ROCKYOU"; then LACKT=1; fi
 elif [ -f "$ROCKYOU.gz" ]; then
-    if zgrep -qxF "$LOSENORD" "$ROCKYOU.gz"; then LACKT=1; fi
+    if zgrep -qxF -- "$LOSENORD" "$ROCKYOU.gz"; then LACKT=1; fi
 else
     ROCKYOU_FINNS=0
 fi
