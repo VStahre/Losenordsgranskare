@@ -20,7 +20,9 @@ Utifrån det ges ett omdöme: **STARKT**, **OKEJ** eller **SVAGT**.
 flowchart TD
     A[Start] --> B{--help eller --version?}
     B -- Ja --> C[Skriv ut hjälp/version och avsluta med 0]
-    B -- Nej --> D{Lösenord saknas?}
+    B -- Nej --> Q{Okänd flagga?}
+    Q -- Ja --> R[Felmeddelande och avsluta med 1]
+    Q -- Nej --> D{Lösenord saknas?}
     D -- Ja --> E[Visa användning och avsluta med 1]
     D -- Nej --> F{Flera ord utan citattecken?}
     F -- Ja --> G[Felmeddelande och avsluta med 1]
